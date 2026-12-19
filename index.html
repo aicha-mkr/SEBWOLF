@@ -1,6 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>
+  // Always open the site at the top: no restored scroll position on reload / back,
+  // and no jump to a #section from the address bar.
+  (function () {
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    var top = function () { window.scrollTo(0, 0); };
+    top();
+    window.addEventListener("DOMContentLoaded", top);
+    window.addEventListener("load", top);
+    window.addEventListener("pageshow", function (e) { if (e.persisted) top(); });
+  })();
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Passed along · trial task by Aicha Mokhtar</title>
